@@ -29,6 +29,14 @@ Treat a model result as a proposed input. Validate the action name and parameter
 
 For a Command integration, show the selected proposal for approval and route execution through the same authorization checks as the rest of your product. WebMCP can expose the supported action interface while those checks stay in the application.
 
+## Handle spoken requests
+
+A full duplex voice interface keeps listening while it speaks. If someone pauses after “Find a table for 4” and adds “actually, for 6,” the first draft should stay private. Wait for the turn detector to confirm the end of the corrected request and for the matching transcript before showing an answer or starting work.
+
+Keep those checks separate from permission to act. Your application still checks the current user, the selected action and its arguments. If a connection drops after a booking request was sent, check the original operation's receipt before trying again.
+
+Minifield Voice Agent provides an offline replay for this interaction pattern. A replay uses scripted inference. Connecting a live microphone requires a compatible streaming inference service.
+
 ## Train against the same contract
 
 Use the same action names, parameter types, and scope rules in authored cases, model evaluation, and application integration.
