@@ -1,12 +1,12 @@
 {
-  "reviewed_on": "2026-12-26",
+  "reviewed_on": "2026-12-28",
   "sources": [
     {
       "repository": "voice-agent",
       "path": "docs/procedure.md",
-      "revision": "31eac05748cb99e94a10aa6b72c32318631a284c",
+      "revision": "f85b15c6bab65d279ae54e09fb9815d9b7c13366",
       "working_tree_modified": false,
-      "sha256": "7b366ab88ca11e580fc91e9a53ed4e3dc54e43dac379e948ebe9bfbf8e44f2d6"
+      "sha256": "da16b080de31da44f2ae49f65fc581f65e0ae0e15c1667cdd3fc8d3754d57eec"
     },
     {
       "repository": "landing-page",

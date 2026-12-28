@@ -31,9 +31,13 @@ For a Command integration, show the selected proposal for approval and route exe
 
 ## Handle spoken requests
 
-A full duplex voice interface keeps listening while it speaks. If someone pauses after “Find a table for 4” and adds “actually, for 6,” the first draft should stay private. Wait for the turn detector to confirm the end of the corrected request and for the matching transcript before showing an answer or starting work.
+A full duplex voice interface keeps listening while it speaks. If someone pauses after “Find a table for 4” and adds “actually, for 6,” keep sending the audio to the speech model. Start generating a response when the turn detector hands over the conversation.
 
-Keep those checks separate from permission to act. Your application still checks the current user, the selected action and its arguments. If a connection drops after a booking request was sent, check the original operation's receipt before trying again.
+The speech model can ask a question, request an action, delegate work or stay silent. An optional second model can suggest a quick lookup or a handoff. The speech model can ignore that suggestion, and it never waits for one.
+
+Return the outcome of any action to the speech model so it can decide what to say. Optional transcripts go to the archive and never hold up a reply.
+
+Your application checks the current user, the selected action and its arguments. If a connection drops after a booking request was sent, check the original operation's receipt before trying again.
 
 Minifield Voice Agent provides an offline replay for this interaction pattern. A replay uses scripted inference. Connecting a live microphone requires a compatible streaming inference service.
 
