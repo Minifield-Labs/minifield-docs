@@ -33,6 +33,10 @@ For a Command integration, show the selected proposal for approval and route exe
 
 A full duplex voice interface keeps listening while it speaks. If someone pauses after “What’s 15% of 80?” and adds “actually, of 90,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
 
+Keep the microphone open as the speaker finishes. The live agent waits for 3 consecutive 32 ms frames of activity to start a new turn and includes the preceding audio so it can hear the first syllable.
+
+The last audio packet can arrive before the speaker finishes playing it. Set `conversation.playback_tail_ms` to cover that delay and the return through the microphone. The live default is 450 ms. During this interval, the turn detector can still recognize an interruption. When the interval ends, the agent drops any overlap the detector hasn’t accepted, so it won’t carry into the next request.
+
 For “What time is it?”, the model already has the local date and time in its system message. The agent refreshes them at the start of each spoken turn. Set `inference.live.time_zone` to an IANA name such as `America/Toronto`. The default is `UTC`. You don’t need to grant access to a clock tool.
 
 At an early pause, the model can propose up to 5 tool calls with their arguments filled in. The d1 classifier compares them with the audio and recent conversation. It can select 1 lookup, suggest delegation to a worker or choose no action.
