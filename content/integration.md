@@ -31,11 +31,23 @@ For a Command integration, show the selected proposal for approval and route exe
 
 ## Handle spoken requests
 
-A full duplex voice interface keeps listening while it speaks. If someone pauses after “What time is it in Berlin?” and adds “actually, in Rome,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
+A full duplex voice interface keeps listening while it speaks. If someone pauses after “What’s 15% of 80?” and adds “actually, of 90,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
+
+After the initial greeting, `Ready` and `Ready · working` mean the user needs to tap or say the wake phrase. `Listening for follow-up` means they can speak again without either step, even after a long pause. `Dismiss` returns to wake monitoring.
+
+Give users a separate microphone button. Muting stops capture, drops queued audio and disconnects. Keep the microphone off across restarts until the user taps to unmute. Reconnecting starts a fresh session and still requires a wake phrase or a separate wake gesture.
+
+Apply echo cancellation once. If the device already removes speaker audio from the microphone signal, pass that clean signal through the sample rate converter without filtering it a second time. Check that someone can interrupt a reply and that the first syllable of their next request comes through.
+
+Keep the microphone open as the speaker finishes. The live agent waits for 3 consecutive 32 ms frames of activity to start a new turn and includes the preceding audio so it can hear the first syllable.
+
+The last audio packet can arrive before the speaker finishes playing it. Set `conversation.playback_tail_ms` to cover that delay and the return through the microphone. The live default is 450 ms. During this interval, the turn detector can still recognize an interruption. When the interval ends, the agent drops any overlap the detector hasn’t accepted, so it won’t carry into the next request.
+
+For “What time is it?”, the model already has the local date and time in its system message. The agent refreshes them at the start of each spoken turn. Set `inference.live.time_zone` to an IANA name such as `America/Toronto`. The default is `UTC`. You don’t need to grant access to a clock tool.
 
 At an early pause, the model can propose up to 5 tool calls with their arguments filled in. The d1 classifier compares them with the audio and recent conversation. It can select 1 lookup, suggest delegation to a worker or choose no action.
 
-For a lookup, the speech model starts preparing its answer when the result arrives. Your application can allow a local, read-only tool such as a clock to run during the pause. Choose only tools that are safe to run even if the speaker changes their mind. Other lookups and worker dispatch wait for confirmation.
+For a lookup, the speech model starts preparing its answer when the result arrives. Your application can allow a local, read-only tool such as a calculator to run during the pause. Choose only tools that are safe to run even if the speaker changes their mind. Other lookups and worker dispatch wait for confirmation.
 
 When no lookup is needed, the model can prepare speech during the pause. The agent starts playback only after the detector confirms the turn and the reply has audible content. It skips leading silence and keeps pauses within the reply. Optional transcripts go to the archive and never hold up speech.
 
