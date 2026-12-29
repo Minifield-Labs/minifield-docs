@@ -29,6 +29,24 @@ Treat a model result as a proposed input. Validate the action name and parameter
 
 For a Command integration, show the selected proposal for approval and route execution through the same authorization checks as the rest of your product. WebMCP can expose the supported action interface while those checks stay in the application.
 
+## Handle spoken requests
+
+A full duplex voice interface keeps listening while it speaks. If someone pauses after “What time is it in Berlin?” and adds “actually, in Rome,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
+
+At an early pause, the model can propose up to 5 tool calls with their arguments filled in. The d1 classifier compares them with the audio and recent conversation. It can select 1 lookup, suggest delegation to a worker or choose no action.
+
+For a lookup, the speech model starts preparing its answer when the result arrives. Your application can allow a local, read-only tool such as a clock to run during the pause. Choose only tools that are safe to run even if the speaker changes their mind. Other lookups and worker dispatch wait for confirmation.
+
+When no lookup is needed, the model can prepare speech during the pause. The agent starts playback only after the detector confirms the turn and the reply has audible content. It skips leading silence and keeps pauses within the reply. Optional transcripts go to the archive and never hold up speech.
+
+The model is prompted to express data in everyday language, whatever format it receives. For example, when someone asks for the time, they should hear the local hour and minute rather than a full timestamp.
+
+Your application checks the current user, the selected action and its arguments. Test the spoken reply against both the original request and the tool result. A calculator can return the right answer to the wrong question if the model misheard a number.
+
+If a connection drops after a booking request was sent, check the original operation’s receipt before trying again.
+
+Use an offline replay to test the conversation flow with scripted inference. For live speech, `Agent::connect` checks that the local services support the required models and that the speech session can branch after processing the audio.
+
 ## Train against the same contract
 
 Use the same action names, parameter types, and scope rules in authored cases, model evaluation, and application integration.

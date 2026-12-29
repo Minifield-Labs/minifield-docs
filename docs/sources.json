@@ -1,6 +1,13 @@
 {
-  "reviewed_on": "2026-10-02",
+  "reviewed_on": "2026-12-29",
   "sources": [
+    {
+      "repository": "voice-agent",
+      "path": "docs/procedure.md",
+      "revision": "6010c55d0ac41e16a94b21ee3f774f51a343f5b0",
+      "working_tree_modified": false,
+      "sha256": "7105bf51a26793f39fecba6ce24a939e79ea0723333bd3d6d8239c8608bd01ef"
+    },
     {
       "repository": "landing-page",
       "path": "app/navigation.css",
