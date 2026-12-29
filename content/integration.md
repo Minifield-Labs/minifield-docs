@@ -31,11 +31,13 @@ For a Command integration, show the selected proposal for approval and route exe
 
 ## Handle spoken requests
 
-A full duplex voice interface keeps listening while it speaks. If someone pauses after “What time is it in Berlin?” and adds “actually, in Rome,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
+A full duplex voice interface keeps listening while it speaks. If someone pauses after “What’s 15% of 80?” and adds “actually, of 90,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
+
+For “What time is it?”, the model already has the local date and time in its system message. The agent refreshes them at the start of each spoken turn. Set `inference.live.time_zone` to an IANA name such as `America/Toronto`. The default is `UTC`. You don’t need to grant access to a clock tool.
 
 At an early pause, the model can propose up to 5 tool calls with their arguments filled in. The d1 classifier compares them with the audio and recent conversation. It can select 1 lookup, suggest delegation to a worker or choose no action.
 
-For a lookup, the speech model starts preparing its answer when the result arrives. Your application can allow a local, read-only tool such as a clock to run during the pause. Choose only tools that are safe to run even if the speaker changes their mind. Other lookups and worker dispatch wait for confirmation.
+For a lookup, the speech model starts preparing its answer when the result arrives. Your application can allow a local, read-only tool such as a calculator to run during the pause. Choose only tools that are safe to run even if the speaker changes their mind. Other lookups and worker dispatch wait for confirmation.
 
 When no lookup is needed, the model can prepare speech during the pause. The agent starts playback only after the detector confirms the turn and the reply has audible content. It skips leading silence and keeps pauses within the reply. Optional transcripts go to the archive and never hold up speech.
 
