@@ -31,13 +31,13 @@ For a Command integration, show the selected proposal for approval and route exe
 
 ## Handle spoken requests
 
-A full duplex voice interface keeps listening while it speaks. If someone pauses after “Find a table for 4” and adds “actually, for 6,” keep sending the audio to the speech model. Start generating a response when the turn detector hands over the conversation.
+A full duplex voice interface keeps listening while it speaks. If someone pauses after “What time is it in Berlin?” and adds “actually, in Rome,” keep sending the audio to the speech model. Minifield Voice Agent discards the unfinished reply and uses the correction.
 
-Minifield Voice Agent can use a pause to prepare up to 5 possible tool calls with their arguments filled in. The d1 classifier compares the options with the audio and recent conversation. It can choose 1 lookup, delegate a task to a worker or take no action. If the speaker resumes, the agent drops those options and the decision. In the table example, the first pause alone can’t start a search for 4.
+At an early pause, the model can propose up to 5 tool calls with their arguments filled in. The d1 classifier compares them with the audio and recent conversation. It can select 1 lookup, suggest delegation to a worker or choose no action.
 
-Once the detector confirms the turn, the speech model can respond without waiting for d1. If there was no early pause, it can prepare tool calls while it speaks. Only a confirmed turn can start work. For calculations, live data and actions, the model is prompted to acknowledge the request in its own words and wait for the result before giving an answer.
+For a lookup, the speech model starts preparing its answer when the result arrives. Your application can allow a local, read-only tool such as a clock to run during the pause. Choose only tools that are safe to run even if the speaker changes their mind. Other lookups and worker dispatch wait for confirmation.
 
-Return the result to the speech model so it can decide how to follow up. Optional transcripts go to the archive and never hold up a reply.
+When no lookup is needed, the model can prepare speech during the pause. The agent starts playback only after the detector confirms the turn and the reply has audible content. It skips leading silence and keeps pauses within the reply. Optional transcripts go to the archive and never hold up speech.
 
 The model is prompted to express data in everyday language, whatever format it receives. For example, when someone asks for the time, they should hear the local hour and minute rather than a full timestamp.
 

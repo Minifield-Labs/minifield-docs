@@ -4,9 +4,9 @@
     {
       "repository": "voice-agent",
       "path": "docs/procedure.md",
-      "revision": "5210fcac945a0cdaf883543e0addf72b4dc4f0b3",
+      "revision": "6010c55d0ac41e16a94b21ee3f774f51a343f5b0",
       "working_tree_modified": false,
-      "sha256": "c663b0006273569c42a1a1c89ead4c30ab1186daf4bd3efd13d02dbe6e46dc6c"
+      "sha256": "7105bf51a26793f39fecba6ce24a939e79ea0723333bd3d6d8239c8608bd01ef"
     },
     {
       "repository": "landing-page",
