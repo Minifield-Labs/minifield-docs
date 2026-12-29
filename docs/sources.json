@@ -2,6 +2,13 @@
   "reviewed_on": "2026-12-29",
   "sources": [
     {
+      "repository": "muse-node",
+      "path": "README.md",
+      "revision": "8be5ec9b53502e7bb54e6e3402699c076388209f",
+      "working_tree_modified": false,
+      "sha256": "862330acf79757c761f5b651fe0cd8471e1f5ab3729b0fc230092951326afe91"
+    },
+    {
       "repository": "voice-agent",
       "path": "docs/procedure.md",
       "revision": "4e391db6183a9d996565fb33f417ef0d7556d58f",
