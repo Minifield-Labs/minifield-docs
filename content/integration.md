@@ -33,13 +33,17 @@ For a Command integration, show the selected proposal for approval and route exe
 
 A full duplex voice interface keeps listening while it speaks. If someone pauses after “Find a table for 4” and adds “actually, for 6,” keep sending the audio to the speech model. Start generating a response when the turn detector hands over the conversation.
 
-The speech model can ask a question, request an action, delegate work or stay silent. An optional second model can suggest a quick lookup or a handoff. The speech model can ignore that suggestion, and it never waits for one.
+Minifield Voice Agent uses the same audio for 2 tasks at once. The speech model answers ordinary conversation directly. For calculations, live data and actions, it’s prompted to acknowledge the request in its own words and wait for a result before giving an answer. In a private stream, it prepares up to 5 possible calls with their arguments filled in.
 
-Return the outcome of any action to the speech model so it can decide what to say. Optional transcripts go to the archive and never hold up a reply.
+The d1 classifier compares the options with the audio and recent conversation. It can choose 1 lookup, delegate a task to a worker or take no action. Return the result to the speech model so it can decide how to follow up. Optional transcripts go to the archive and never hold up a reply.
 
-Your application checks the current user, the selected action and its arguments. If a connection drops after a booking request was sent, check the original operation's receipt before trying again.
+The model is prompted to express data in everyday language, whatever format it receives. For example, when someone asks for the time, they should hear the local hour and minute rather than a full timestamp.
 
-Minifield Voice Agent provides an offline replay for this interaction pattern. A replay uses scripted inference. Connecting a live microphone requires a compatible streaming inference service.
+Your application checks the current user, the selected action and its arguments. Test the spoken reply against both the original request and the tool result. A calculator can return the right answer to the wrong question if the model misheard a number.
+
+If a connection drops after a booking request was sent, check the original operation’s receipt before trying again.
+
+Use an offline replay to test the conversation flow with scripted inference. For live speech, `Agent::connect` checks that the local services support the required models and that the speech session can branch after processing the audio.
 
 ## Train against the same contract
 
