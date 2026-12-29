@@ -33,9 +33,11 @@ For a Command integration, show the selected proposal for approval and route exe
 
 A full duplex voice interface keeps listening while it speaks. If someone pauses after “Find a table for 4” and adds “actually, for 6,” keep sending the audio to the speech model. Start generating a response when the turn detector hands over the conversation.
 
-Minifield Voice Agent uses the same audio for 2 tasks at once. The speech model answers ordinary conversation directly. For calculations, live data and actions, it’s prompted to acknowledge the request in its own words and wait for a result before giving an answer. In a private stream, it prepares up to 5 possible calls with their arguments filled in.
+Minifield Voice Agent can use a pause to prepare up to 5 possible tool calls with their arguments filled in. The d1 classifier compares the options with the audio and recent conversation. It can choose 1 lookup, delegate a task to a worker or take no action. If the speaker resumes, the agent drops those options and the decision. In the table example, the first pause alone can’t start a search for 4.
 
-The d1 classifier compares the options with the audio and recent conversation. It can choose 1 lookup, delegate a task to a worker or take no action. Return the result to the speech model so it can decide how to follow up. Optional transcripts go to the archive and never hold up a reply.
+Once the detector confirms the turn, the speech model can respond without waiting for d1. If there was no early pause, it can prepare tool calls while it speaks. Only a confirmed turn can start work. For calculations, live data and actions, the model is prompted to acknowledge the request in its own words and wait for the result before giving an answer.
+
+Return the result to the speech model so it can decide how to follow up. Optional transcripts go to the archive and never hold up a reply.
 
 The model is prompted to express data in everyday language, whatever format it receives. For example, when someone asks for the time, they should hear the local hour and minute rather than a full timestamp.
 
