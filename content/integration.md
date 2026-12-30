@@ -51,6 +51,8 @@ For a lookup, the speech model starts preparing its answer when the result arriv
 
 When no lookup is needed, the model can prepare speech during the pause. The agent starts playback only after the detector confirms the turn and the reply has audible content. It skips leading silence and keeps pauses within the reply. Optional transcripts go to the archive and never hold up speech.
 
+If no work has started, d1 can check the assistant’s last reply for a promise to follow up. It uses the text the speech model generates alongside the audio. After the agent sends the complete reply, it can start 1 worker with the user’s existing permissions. A new request cancels a pending check.
+
 The model is prompted to express data in everyday language, whatever format it receives. For example, when someone asks for the time, they should hear the local hour and minute rather than a full timestamp.
 
 Your application checks the current user, the selected action and its arguments. Test the spoken reply against both the original request and the tool result. A calculator can return the right answer to the wrong question if the model misheard a number.
