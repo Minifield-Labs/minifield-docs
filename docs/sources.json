@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-30",
+  "reviewed_on": "2026-12-31",
   "sources": [
     {
       "repository": "muse-node",
@@ -11,7 +11,7 @@
     {
       "repository": "voice-agent",
       "path": "docs/procedure.md",
-      "revision": "98086c3e1fb2412513ca9bb5d5b80c1006f3141d",
+      "revision": "e62a6c7dbe1e45d3b68986834883ce41b462e003",
       "working_tree_modified": false,
       "sha256": "3b39466b88f0f0ac69047822563ef5934fe66671c4659693d53384966f859c12"
     },
