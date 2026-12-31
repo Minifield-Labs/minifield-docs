@@ -4,9 +4,9 @@
     {
       "repository": "muse-node",
       "path": "README.md",
-      "revision": "c9fc3027a38de0d3297e8972d75edf2b941b44bb",
+      "revision": "41916d9ad7fe4841b70eea48101c59e31fbb5847",
       "working_tree_modified": false,
-      "sha256": "3c5ad91659d506857d603c9498de9b7c26bdda6de0ecd76c02a8505dedd4228b"
+      "sha256": "ae313db4301c693285bff017e21df0e9342125269287d9232aa1bd4c6c9e7d85"
     },
     {
       "repository": "voice-agent",

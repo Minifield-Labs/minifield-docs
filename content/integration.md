@@ -35,6 +35,8 @@ A full duplex voice interface keeps listening while it speaks. If someone pauses
 
 After the initial greeting, `Ready` and `Ready · working` mean the user needs to tap or say the wake phrase. `Listening for follow-up` means they can speak again without either step, even after a long pause. `Dismiss` returns to wake monitoring.
 
+When someone interrupts or dismisses a reply, Muse drops the words still waiting to play. It fades the last sound over 4 ms to soften the cut. The next reply can start during that fade.
+
 Give users a separate microphone button. Muting stops capture, drops queued audio and disconnects. Keep the microphone off across restarts until the user taps to unmute. Reconnecting starts a fresh session and still requires a wake phrase or a separate wake gesture.
 
 Apply echo cancellation once. If the device already removes speaker audio from the microphone signal, pass that clean signal through the sample rate converter without filtering it a second time. Check that someone can interrupt a reply and that the first syllable of their next request comes through.
